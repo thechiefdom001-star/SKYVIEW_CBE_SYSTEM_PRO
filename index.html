@@ -4,7 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>EduTrack CBC Pro</title>
+    <meta name="theme-color" content="#2563eb">
+    <meta name="description" content="Covenant Noor Academy school management application">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Covenant Noor">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <title>Covenant Noor Academy</title>
     <script>
         const originalWarn = console.warn;
         console.warn = function (...args) {
@@ -468,12 +475,90 @@
         .print-only {
             display: none;
         }
+
+        .pwa-install-shell {
+            position: fixed;
+            right: max(16px, env(safe-area-inset-right));
+            bottom: max(16px, env(safe-area-inset-bottom));
+            z-index: 80;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            font-family: Inter, sans-serif;
+        }
+
+        .pwa-install-shell[hidden],
+        .pwa-install-help[hidden] {
+            display: none;
+        }
+
+        .pwa-install-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 0;
+            border-radius: 999px;
+            padding: 12px 18px;
+            background: #2563eb;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, .24);
+            font: 700 14px/1 Inter, sans-serif;
+            cursor: pointer;
+        }
+
+        .pwa-install-button:focus-visible,
+        .pwa-install-close:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 3px;
+        }
+
+        .pwa-install-help {
+            width: min(320px, calc(100vw - 32px));
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: #fff;
+            color: #0f172a;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, .2);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .pwa-install-help p {
+            margin: 6px 24px 0 0;
+            color: #475569;
+        }
+
+        .pwa-install-close {
+            float: right;
+            border: 0;
+            background: transparent;
+            color: #64748b;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+        }
     </style>
 </head>
 
 <body class="bg-gray-50 text-slate-900 h-screen overflow-hidden">
     <div id="app" class="h-full"></div>
+    <div id="pwa-install" class="pwa-install-shell">
+        <section id="pwa-install-help" class="pwa-install-help" role="status" aria-live="polite" hidden>
+            <button id="pwa-install-close" class="pwa-install-close" type="button" aria-label="Close install instructions">&times;</button>
+            <strong>Install Covenant Noor Academy</strong>
+            <p id="pwa-install-message"></p>
+        </section>
+        <button id="pwa-install-button" class="pwa-install-button" type="button">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 18v3h14v-3"></path>
+            </svg>
+            <span>Install app</span>
+        </button>
+    </div>
     <script type="module" src="app.js"></script>
+    <script src="./install.js" defer></script>
 </body>
 
 </html>
